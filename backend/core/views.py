@@ -25689,6 +25689,17 @@ def emit_quick_form_event(response, action):
         if response.submitted_by_id
         else None,
         "decided_by": str(response.decided_by_id) if response.decided_by_id else None,
+        # The response subject is what a reactive workflow acts on: an
+        # `entity_assessment` opened from a qualification request needs the
+        # entity id, and answers are not template-addressable.
+        "subject_model": (
+            response.subject_content_type.model
+            if response.subject_content_type_id
+            else None
+        ),
+        "subject_object_id": str(response.subject_object_id)
+        if response.subject_object_id
+        else None,
     }
     dispatch_named_event(f"quickformresponse.{action}", payload, response.folder_id)
 
